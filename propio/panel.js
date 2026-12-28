@@ -135,7 +135,7 @@
          '<li><b>Población:</b> INEC, Censo de Población y Vivienda 2022 (' + C.hog + ' personas por hogar en El Oro).</li>' +
          '<li><b>Desborde de octubre de 2026:</b> Diario Extra (25 y 26 de octubre) y KCH FM (25 de octubre).</li>' +
          '<li><b>Hospitales:</b> ubicación de OpenStreetMap, contrastada con las direcciones del Ministerio de Salud Pública y del IESS.</li>' +
-         '<li><b>Límite, equipamientos del sector y áreas verdes:</b> digitalización del equipo sobre la imagen satelital.</li></ul>' +
+         '<li><b>Límite, equipamientos del sector y áreas verdes:</b> digitalización propia sobre la imagen satelital.</li></ul>' +
          '<p class="nota">Sistema de referencia de los datos: WGS 84 / UTM zona 17 Sur (EPSG:32717). El mapa web se muestra en Web Mercator. Elaborado con QGIS 3.40, GRASS GIS 8.4 y Qgis2web (Leaflet).</p>' +
          '<div class="recuadro"><h3>Proyecto integrador de Geomática</h3><p>Quinto nivel · Carrera de Ingeniería Civil · Universidad Técnica de Machala, diciembre de 2026.<br>' +
          '<b>Autores:</b> Joyce Britany Rivera Cabrera (análisis geoespacial) y Johan Riera (cartografía y web).<br><b>Docente:</b> Dr. Carlos E. Sánchez-Mendieta.</p></div>';
