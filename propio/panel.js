@@ -31,7 +31,6 @@
       const s = DATOS.simbolos[k];
       Object.keys(s.clases).forEach(function (cl) { h += '<li>' + svgSimbolo(s.clases[cl][0], s.clases[cl][1], 18) + (cl === '*' ? DATOS.titulos[k] : cl) + '</li>'; });
     } else if (LINEAS[k]) LINEAS[k].forEach(function (x) { h += '<li><span class="linea" style="' + x[1] + '"></span>' + x[0] + '</li>'; });
-    else if (k === 'edificaciones') h = '<li><span class="muestra" style="background:rgba(40,40,40,.43);border-color:#1a1a1a"></span>Edificación</li>';
     else if (k === 'cuenca') h = '<li><span class="muestra" style="background:rgba(0,87,255,.1);border-color:#1A1A1A"></span>Cuenca de aporte</li>';
     else if (k === 'puntos_control') h = '<li><span class="muestra" style="background:#fff;border-color:#111;border-radius:50%;width:11px;height:11px"></span>Coincide con la imagen</li>' +
                                          '<li><span class="muestra" style="background:#111;border-color:#fff;border-radius:50%;width:11px;height:11px"></span>No coincide</li>';
@@ -62,7 +61,7 @@
   const pct = function (k) { const u = usos.find(function (x) { return x[0] === k; }); return u ? u[2] : '0'; };
   const HOSP = ['Muy alta', 'Alta', 'Media', 'Baja', 'Muy baja'];
   const CAPITULOS = [
-    {id: 'sector', corto: 'Sector', capas: ['manzanas', 'red_vial', 'canal', 'sector', 'equipamientos'], extra: ['edificaciones'], vista: 'sector',
+    {id: 'sector', corto: 'Sector', capas: ['manzanas', 'red_vial', 'canal', 'sector', 'equipamientos'], extra: [], vista: 'sector',
      html: function () {
        return '<p class="kicker">01 · El sector</p><h2>Dos orillas del canal</h2>' +
          '<p>El estudio abarca ' + C.area + ' ha a ambos lados del canal El Macho, en el norte de Machala (El Oro). Al norte llega hasta el borde de una plantación de banano y, al sur, hasta las canchas del barrio. Es un límite aproximado, trazado para el estudio, no un límite catastral.</p>' +
@@ -80,7 +79,7 @@
          '<tr><td><b>Total</b></td><td class="n"><b>' + C.area + '</b></td><td class="n"><b>100</b></td></tr></table>' +
          '<div class="recuadro"><h3>Cobertura con Sentinel-2</h3><p>Aparte, una clasificación de imágenes Sentinel-2 en tres clases de cobertura logró una exactitud global de ' + C.exac + ' % y un índice kappa de ' + C.kappa + ' (acuerdo moderado), comprobada con ' + C.pc + ' puntos de control sobre la imagen de alta resolución.</p></div>';
      }},
-    {id: 'canal', corto: 'Canal', capas: ['altura_canal', 'canal', 'sector', 'equipamientos'], extra: ['curvas', 'edificaciones'], vista: 'sector',
+    {id: 'canal', corto: 'Canal', capas: ['altura_canal', 'canal', 'sector', 'equipamientos'], extra: ['curvas'], vista: 'sector',
      html: function () {
        return '<p class="kicker">03 · Relieve y canal</p><h2>¿Cuánto más alto que el canal?</h2>' +
          '<p>El terreno del sector está entre ' + C.cota_min + ' y ' + C.cota_max + ' msnm (mediana ' + C.cota_med + '). Ninguna parte queda por debajo de los 4,5 msnm que la guía señala como zona baja (' + C.bajo45 + ' ha). Por eso aquí se mide la altura de cada lugar sobre el canal: mientras menos metros, mayor susceptibilidad a un desborde.</p>' +
@@ -129,7 +128,7 @@
        return '<p class="kicker">06 · Datos y créditos</p><h2>De dónde sale cada dato</h2><ul class="fuentes">' +
          '<li><b>Imagen satelital:</b> Esri World Imagery (Vantor), consultada en diciembre de 2026.</li>' +
          '<li><b>Calles, canal, escuelas y centros de salud:</b> OpenStreetMap (ODbL), descargado en diciembre de 2026. En OpenStreetMap el canal figura como «Estero Salinas».</li>' +
-         '<li><b>Edificaciones:</b> Microsoft Global ML Building Footprints, versión de 2026 (ODbL).</li>' +
+         '<li><b>Viviendas y población:</b> estimadas por manzana con las huellas de Microsoft Global ML Building Footprints, versión de 2026 (ODbL). Son aproximadas y no reemplazan al catastro, por eso no se dibujan en el mapa.</li>' +
          '<li><b>Elevación:</b> ANADEM v1 (Laipelt et al., 2024; CC BY 4.0) y, para comparar, Copernicus GLO-30.</li>' +
          '<li><b>Cobertura del suelo:</b> Sentinel-2 L2A (programa Copernicus), mediana de 12 fechas despejadas entre diciembre de 2025 y agosto de 2026.</li>' +
          '<li><b>Población:</b> INEC, Censo de Población y Vivienda 2022 (' + C.hog + ' personas por hogar en El Oro).</li>' +
